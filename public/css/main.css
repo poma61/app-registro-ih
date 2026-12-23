@@ -1,0 +1,9 @@
+/* Tamaño del logo en la pantalla de Login */
+.fi-simple-main .fi-logo {
+    height: 8rem !important;
+}
+
+/* Tamaño del logo en la barra superior del Dashboard */
+.fi-topbar .fi-logo {
+    height: 3rem !important;
+}

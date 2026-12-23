@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ---------------------------------------------------------
+    # 1. SEGURIDAD: Bloquear acceso a archivos sensibles
+    # ---------------------------------------------------------
+    # Bloquea acceso directo al archivo .env, composer.json, etc.
+    RewriteRule ^(\.env|\.git|composer\.lock|composer\.json|package\.json)$ - [F,L]
+
+    # ---------------------------------------------------------
+    # 2. REDIRECCIÓN A LA CARPETA PUBLIC
+    # ---------------------------------------------------------
+    # Si la petición NO empieza ya por "public/"
+    RewriteCond %{REQUEST_URI} !^/public/
+    
+    # Redirige todo hacia la carpeta public/ manteniendo la URL limpia
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
